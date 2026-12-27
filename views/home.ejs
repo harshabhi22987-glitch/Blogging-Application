@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head')%>
+    <title>Homepage</title>
+</head>
+<body>
+    <%- include('./partials/nav')%>
+    <div class = "container mt-3">
+      <div class = "row row-cols-1 row-cols-md-3 g-3">
+      <% blogs.forEach(blog => { %>
+       <section class="card col" style="max-width: 250px">
+  <img src="<%= blog.coverImageURL %>" class="card-img-top">
+  <div class="card-body">
+    <h4 class="card-title"><%= blog.title %></h4>
+    <a href="/blog/<%= blog._id%>" class="btn-solid theme-primary">View</a>
+  </div>
+</section>
+     <% }) %>
+    </div>
+    </div>
+     <%- include('./partials/scripts')%>
+      
+</body>
+<style>
+     body {
+    background-color: white !important;
+  }
+</style>
+</html>
